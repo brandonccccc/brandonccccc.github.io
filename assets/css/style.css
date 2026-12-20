@@ -410,28 +410,55 @@ img {
 
 /* 초보자 헷갈림 포인트 박스 */
 .tip {
-  margin: 16px 0 22px;
-  padding: 14px 18px 14px 18px;
+  margin: 18px 0 24px;
+  padding: 16px 18px;
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   border: 1px solid #ecd9c4;
+  border-left: 4px solid var(--accent);
   color: #4b3413;
   font-size: 0.97rem;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .tip::before {
   content: "초보자 포인트";
   display: inline-block;
-  margin-right: 8px;
-  padding: 1px 8px;
+  margin: 0 0 10px;
+  padding: 2px 10px;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  vertical-align: 1px;
   letter-spacing: 0;
+}
+
+.tip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.tip li {
+  position: relative;
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.55;
+  font-size: 0.96rem;
+}
+
+.tip li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .tip p {
@@ -445,6 +472,7 @@ img {
 .tip strong {
   background: transparent;
   color: var(--accent-ink);
+  font-weight: 800;
 }
 
 .note {
@@ -640,5 +668,14 @@ td strong {
 
   .post-card .body {
     padding: 16px 18px 18px;
+  }
+
+  .tip {
+    padding: 14px 14px;
+  }
+
+  .tip li {
+    font-size: 0.95rem;
+    padding-left: 18px;
   }
 }
