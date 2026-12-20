@@ -12,6 +12,8 @@
 ├── index.html                 # 홈 (소개 + 카테고리 필터 + 글 카드 목록)
 ├── posts/
 │   └── stokke-tripp-trapp-us-direct-buy.html   # 1호 글
+├── scripts/
+│   └── verify_blog.py         # 배포 전 자동 검증 스크립트 (Python 3 표준 라이브러리)
 ├── assets/
 │   ├── css/style.css          # 공통 스타일 (모바일·아이패드 반응형)
 │   └── img/                   # 글에 들어가는 스크린샷 이미지
@@ -24,7 +26,16 @@
 
 1. `posts/` 폴더에 기존 글 HTML을 복사해 파일명을 바꾸고, 제목·날짜·본문·`canonical` 주소만 수정합니다.
 2. `index.html`의 `<div class="post-list">` 안에 `<article class="post-card" data-category="해외직구">...</article>` 카드를 하나 추가합니다. (`해외직구` 자리에 새 카테고리 이름을 쓰면 필터 버튼도 하나 추가하면 됩니다.)
-3. `sitemap.xml`에 새 글 주소를 추가하고 `main` 브랜치에 push하면 1~2분 안에 배포됩니다.
+3. `sitemap.xml`에 새 글 주소를 추가합니다.
+4. 커밋하기 전에 아래 **배포 전 검증**을 실행해 `exit 0`으로 통과하는지 확인한 뒤 `main` 브랜치에 push하면 1~2분 안에 배포됩니다.
+
+## 배포 전 검증
+
+- 글을 수정·추가하거나 배포 전에는 반드시 블로그 폴더에서 `python3 scripts/verify_blog.py`를 실행합니다.
+- 오류가 하나라도 있으면 `파일명:라인 — 내용`을 출력하고 `exit 1`로 끝나므로, 표시된 항목을 고친 뒤 다시 실행합니다. 전부 통과하면 요약을 출력하고 `exit 0`으로 끝납니다.
+- 외부 패키지 설치 없이 Python 3 표준 라이브러리만으로 동작합니다.
+- 검사 항목: 필수 파일·`sitemap.xml` XML·JSON-LD JSON 유효성 / 홈 카드·카테고리 필터·로컬 이미지·CSS 파일 존재 / `요약 정리` 위치·목차 앵커·표 `data-label`·키워드·해시태그·HTML 태그 균형 / 금지 표현(`한 줄 정리`)·시간 의존 표현·해요체(원문 인용은 스크립트 allowlist로만 예외) / 개인정보 패턴(예외 없음) / 오탈자·중복 공백·문장부호.
+- 새 글에 해요체 원문 인용이 필요하면 `scripts/verify_blog.py`의 `TONE_ALLOWLIST`에 파일·구문·사유를 적어 추가합니다. 원고 문체 자체를 바꾸는 용도로 쓰지 않습니다.
 
 ## 주의
 
