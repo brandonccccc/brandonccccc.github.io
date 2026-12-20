@@ -693,6 +693,57 @@ td strong {
   margin: 0;
 }
 
+/* 요약 정리: 세로 불렛 리스트 */
+.summary-box ul {
+  margin: 10px 0 12px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.summary-box ul:last-child {
+  margin-bottom: 0;
+}
+
+.summary-box li {
+  position: relative;
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.62;
+}
+
+.summary-box li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e3a15e;
+}
+
+.summary-box ul ul {
+  margin: 6px 0 2px;
+  gap: 4px;
+}
+
+.summary-box ul ul li {
+  padding-left: 15px;
+  color: #d6d5d0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.summary-box ul ul li::before {
+  left: 1px;
+  top: 0.68em;
+  width: 4px;
+  height: 4px;
+  background: #b9b8b3;
+}
+
 .summary-box strong {
   background: transparent;
   color: #fff;

@@ -10,7 +10,7 @@
 검사 항목:
   1. 필수 파일 및 XML/JSON 유효성 (index.html, sitemap.xml, robots.txt, JSON-LD)
   2. 홈 연동 & 로컬 링크/이미지·CSS 파일 존재
-  3. HTML 구조·글 구성 원칙 (요약 정리 위치, 목차 앵커, 표 data-label, 키워드/해시태그, 태그 균형)
+  3. HTML 구조·글 구성 원칙 (요약 정리 위치·세로 불렛 리스트, 목차 앵커, 표 data-label, 키워드/해시태그, 태그 균형)
   4. 문체·금지 표현 (한 줄 정리, 시간 의존 표현, 해요체)
   5. 개인정보 유출 방지 (예외 없음)
   6. 기본 오탈자/맞춤법 및 중복 공백/문장부호
@@ -630,6 +630,18 @@ class BlogVerifier:
                     r.error(rel_f, summary_h2.line, "h2#summary가 .summary-box 바깥에 있습니다")
             if summary_box is None:
                 r.error(rel_f, None, ".summary-box가 없습니다")
+            else:
+                # 요약 정리는 세로 불렛 리스트(<ul><li>)로 작성한다
+                summary_uls = list(summary_box.find_all("ul"))
+                summary_lis = list(summary_box.find_all("li"))
+                if not summary_uls:
+                    r.error(rel_f, summary_box.line, ".summary-box 안에 불렛 리스트(<ul>)가 없습니다")
+                elif len(summary_lis) < 2:
+                    r.error(
+                        rel_f,
+                        summary_uls[0].line,
+                        f".summary-box 불렛 리스트의 <li>가 {len(summary_lis)}개뿐입니다 (최소 2개 필요)",
+                    )
 
             # .note.toc
             tocs = [n for n in root.iter_nodes() if "note" in n.classes() and "toc" in n.classes()]
