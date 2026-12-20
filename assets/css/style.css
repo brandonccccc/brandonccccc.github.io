@@ -879,4 +879,14 @@ td strong {
     width: 26px;
     height: 26px;
   }
+
+  .hashtags {
+    gap: 6px;
+    margin: 22px 0 6px;
+  }
+
+  .hashtags span {
+    padding: 3px 10px;
+    font-size: 0.8rem;
+  }
 }
