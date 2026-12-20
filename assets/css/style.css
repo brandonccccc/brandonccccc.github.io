@@ -891,6 +891,67 @@ td strong {
   }
 }
 
+/* ---------- 구매 링크 CTA 카드 (.cta-box / .cta-btn / .cta-note) ---------- */
+.cta-box {
+  margin: 16px 0 0;
+  padding: 18px 18px 16px;
+  border: 1px solid #ecd9c4;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  text-align: center;
+}
+
+.cta-box .cta-btn {
+  display: block;
+  width: 100%;
+  padding: 16px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(180, 107, 46, 0.24);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.cta-box .cta-btn:hover,
+.cta-box .cta-btn:focus-visible {
+  background: var(--accent-ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.cta-box .cta-btn:active {
+  transform: translateY(1px);
+}
+
+.cta-box .cta-note {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  word-break: keep-all;
+}
+
+@media (max-width: 520px) {
+  .cta-box {
+    padding: 14px 12px 13px;
+  }
+
+  .cta-box .cta-btn {
+    padding: 15px 14px;
+    font-size: 1rem;
+  }
+
+  .cta-box .cta-note {
+    font-size: 0.78rem;
+  }
+}
+
 /* ---------- 리뷰 글용 .tip 박스 라벨 변형 (기존 .tip 스타일 위에 라벨만 바꿔 씀) ---------- */
 .tip.tip-good::before {
   content: "좋았던 점";
