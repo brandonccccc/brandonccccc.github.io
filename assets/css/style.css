@@ -960,3 +960,8 @@ td strong {
 .tip.tip-check::before {
   content: "체크 포인트";
 }
+
+.tip.tip-caution::before {
+  content: "주의";
+  background: #b23a2c;
+}
