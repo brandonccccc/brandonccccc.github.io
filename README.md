@@ -2,7 +2,7 @@
 
 직접 해 본 해외직구 가격·관부가세 비교와 육아 기록을 짧고 쉽게 정리하는 개인 블로그입니다.
 
-- 주소: https://brandonccccc.github.io
+- 주소: https://brandonccccc.github.io/brandoncccc.github.io
 - 방식: GitHub Pages + 순수 정적 HTML/CSS (Jekyll 사용 안 함, `.nojekyll`)
 
 ## 폴더 구조

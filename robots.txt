@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brandonccccc.github.io/sitemap.xml
+Sitemap: https://brandonccccc.github.io/brandoncccc.github.io/sitemap.xml
