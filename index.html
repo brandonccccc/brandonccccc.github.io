@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>직구랑 육아 메모장</title>
+  <meta name="description" content="직접 해 본 해외직구 가격·관부가세 비교와 육아 기록을 짧고 쉽게 정리합니다.">
+  <meta name="author" content="직구랑 육아 메모장">
+  <link rel="canonical" href="https://brandonccccc.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="직구랑 육아 메모장">
+  <meta property="og:title" content="직구랑 육아 메모장">
+  <meta property="og:description" content="직접 해 본 해외직구 가격·관부가세 비교와 육아 기록을 짧고 쉽게 정리합니다.">
+  <meta property="og:url" content="https://brandonccccc.github.io/">
+  <meta property="og:image" content="https://brandonccccc.github.io/assets/img/tripp-trapp-chair-price.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23b46b2e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>직구랑 육아 메모장</a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="index.html#posts">글 목록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">직접 해 본 것만 적는 메모장</p>
+        <h1>직구랑 육아 메모장</h1>
+        <p>직접 해 본 해외직구 가격·관부가세 비교와 육아 기록을 짧고 쉽게 정리합니다.</p>
+      </div>
+    </section>
+
+    <section id="posts" class="wrap" aria-label="글 목록">
+      <div class="filters" role="tablist" aria-label="카테고리 필터">
+        <button class="filter-btn is-active" type="button" data-filter="전체" role="tab" aria-selected="true">전체</button>
+        <button class="filter-btn" type="button" data-filter="해외직구" role="tab" aria-selected="false">해외직구</button>
+      </div>
+
+      <div class="post-list" id="post-list">
+        <!-- 새 글 추가: 아래 article.post-card 를 복사해서 data-category와 내용만 바꾸면 됩니다. -->
+        <article class="post-card" data-category="해외직구">
+          <a href="posts/stokke-tripp-trapp-us-direct-buy.html">
+            <div class="thumb">
+              <img src="assets/img/tripp-trapp-chair-price.png" alt="스토케 미국 공홈 Tripp Trapp® Chair 단품 화면 (정가 $249.00)" loading="eager" width="1600" height="1000">
+            </div>
+            <div class="body">
+              <div class="meta">
+                <span class="tag">해외직구</span>
+                <time datetime="2026-12-20">2026-12-20</time>
+              </div>
+              <h2>스토케 트립트랩 미국 직구 총정리｜관부가세 0원 맞추는 법 &amp; 세일 vs 정가 비교</h2>
+              <p>스토케 미국 공홈에서 트립트랩 의자를 직접 담아 보며 확인한 단품·세트 가격, 색상·재고 확인법, 관부가세 $200 기준과 합산·분리 주문 비교까지 초보자 순서로 정리했습니다.</p>
+              <span class="more">글 읽기 →</span>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <p class="empty-note" id="empty-note">아직 이 카테고리에 글이 없습니다. 곧 정리해서 올릴게요.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 직구랑 육아 메모장</span>
+      <span>가격·재고·환율은 시점마다 달라질 수 있습니다.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.post-card');
+      var empty = document.getElementById('empty-note');
+
+      function applyFilter(value) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = value === '전체' || card.getAttribute('data-category') === value;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown += 1;
+        });
+        empty.style.display = shown === 0 ? 'block' : 'none';
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === value;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      var hash = decodeURIComponent(location.hash || '');
+      if (hash.indexOf('category=') !== -1) {
+        applyFilter(hash.split('category=')[1]);
+      }
+    })();
+  </script>
+</body>
+</html>
