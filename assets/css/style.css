@@ -406,6 +406,8 @@ img {
   border-top: 1px solid var(--line);
   background: var(--card);
   line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* 초보자 헷갈림 포인트 박스 */
