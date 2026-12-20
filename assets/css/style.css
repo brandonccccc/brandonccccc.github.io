@@ -890,3 +890,12 @@ td strong {
     font-size: 0.8rem;
   }
 }
+
+/* ---------- 리뷰 글용 .tip 박스 라벨 변형 (기존 .tip 스타일 위에 라벨만 바꿔 씀) ---------- */
+.tip.tip-good::before {
+  content: "좋았던 점";
+}
+
+.tip.tip-check::before {
+  content: "체크 포인트";
+}
