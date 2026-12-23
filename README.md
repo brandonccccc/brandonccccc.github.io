@@ -28,6 +28,7 @@
 2. `index.html`의 `<div class="post-list">` 안에 `<article class="post-card" data-category="해외직구">...</article>` 카드를 하나 추가합니다. (`해외직구` 자리에 새 카테고리 이름을 쓰면 필터 버튼도 하나 추가하면 됩니다.)
 3. `sitemap.xml`에 새 글 주소를 추가합니다.
 4. 커밋하기 전에 아래 **배포 전 검증**을 실행해 `exit 0`으로 통과하는지 확인한 뒤 `main` 브랜치에 push하면 1~2분 안에 배포됩니다.
+5. 새 글도 기존 글처럼 `<head>` 끝에 GA4 측정 스니펫(`G-1YSFKWE7ZT`)을 그대로 넣습니다. 기존 글 `<head>` 끝의 `<!-- Google tag (gtag.js) -->` 주석부터 `gtag('config', 'G-1YSFKWE7ZT');`까지 복사해 `</head>` 바로 앞에 붙이면 됩니다.
 
 ## 배포 전 검증
 
