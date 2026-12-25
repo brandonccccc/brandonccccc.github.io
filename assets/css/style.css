@@ -1055,10 +1055,6 @@ html[lang="en"] .article-header h1 {
   letter-spacing: -0.02em;
 }
 
-html[lang="en"] .article-body strong {
-  background: linear-gradient(transparent 80%, var(--accent-soft) 80%);
-}
-
 html[lang="en"] .tip::before {
   content: "Quick tip";
 }
