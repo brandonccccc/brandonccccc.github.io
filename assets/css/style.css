@@ -1016,3 +1016,61 @@ td strong {
   content: "주의";
   background: #b23a2c;
 }
+
+/* ---------- 언어 전환 링크 (KR / EN) ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.site-nav .lang-switch {
+  padding: 4px 10px;
+  margin-left: 2px;
+  color: var(--text-muted);
+}
+
+.site-nav .lang-switch:hover {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent-ink);
+}
+
+/* ---------- 영어판(/en/) 전용 보정 ---------- */
+html[lang="en"] body {
+  letter-spacing: 0;
+  word-break: normal;
+}
+
+html[lang="en"] .hero h1,
+html[lang="en"] .article-header h1 {
+  letter-spacing: -0.02em;
+}
+
+html[lang="en"] .article-body strong {
+  background: linear-gradient(transparent 80%, var(--accent-soft) 80%);
+}
+
+html[lang="en"] .tip::before {
+  content: "Quick tip";
+}
+
+html[lang="en"] .tip.tip-caution::before {
+  content: "Caution";
+}
+
+html[lang="en"] .tip.tip-check::before {
+  content: "Checklist";
+}
+
+html[lang="en"] .tip.tip-good::before {
+  content: "What we liked";
+}
