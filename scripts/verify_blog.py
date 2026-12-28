@@ -83,6 +83,28 @@ TONE_ALLOWLIST = [
     ),
 ]
 
+# 4-2. 휴머나이즈 KR(im-not-ai, MIT) 핵심 AI 티 검사 — 오류로 차단
+AI_TELL_ERROR_RULES = [
+    ("이중 피동('~되어지~')", r"되어[지진집]"),
+    ("번역투('~에 있어서')", r"에\s*있어서"),
+    ("번역투('~에 의해')", r"에\s*의해\b"),
+    ("AI 관용구('결론적으로')", r"결론적으로"),
+    ("AI 관용구('시사하는 바가 크다')", r"시사하는\s*바가\s*크"),
+    ("AI 관용구('주목할 만하~')", r"주목할\s*만[하한합]"),
+    ("AI 관용구('종합하자면/요약하자면')", r"(종합하자면|요약하자면)"),
+    ("AI 과장 표현('혁신적인')", r"혁신적인"),
+    ("AI 과장 표현('패러다임')", r"패러다임"),
+    ("AI 어휘('본질적으로')", r"본질적으로"),
+    ("AI 비유('렌즈로 보~')", r"렌즈로\s*보"),
+    ("AI 상투('핵심을 찔')", r"핵심을\s*찔"),
+]
+# 참고 경고용 (차단하지 않고 note로 출력)
+AI_TELL_WARN_RULES = [
+    ("번역투 후보('~를/을 통해')", r"[을를]\s*통해"),
+    ("번역투 후보('가지고 있~')", r"가지고\s*있"),
+    ("기계적 병렬 후보('첫째·둘째·셋째')", r"첫째.*둘째.*셋째"),
+]
+
 # 5. 개인정보 유출 방지: (표시 이름, 정규식) — 예외 없음
 PRIVACY_PATTERNS = [
     ("이름(최병진)", r"최병진"),
@@ -750,6 +772,17 @@ class BlogVerifier:
                     end = min(len(text), m.end() + 12)
                     ctx = text[start:end].replace("\n", " ")
                     r.error(rel_f, line, f"해요체/반말 종결 '{m.group(0)}' 발견: …{ctx}…")
+
+                # 휴머나이즈 KR 핵심 AI 티 검사 (오류)
+                for label, pat in AI_TELL_ERROR_RULES:
+                    m = re.search(pat, text)
+                    if m:
+                        r.error(rel_f, line, f"AI 티({label}) 발견: {snippet(text)}")
+
+                # 휴머나이즈 KR 참고 경고 (비차단)
+                for label, pat in AI_TELL_WARN_RULES:
+                    if re.search(pat, text):
+                        r.note(f"[AI 티 참고] {rel_f}:{line} — {label}: {snippet(text)}")
 
         if allowed_hits:
             r.note(f"원문 인용 allowlist로 예외 처리한 해요체 구문 {allowed_hits}건 (사유는 스크립트 주석 참고)")
