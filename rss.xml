@@ -5,8 +5,15 @@
     <link>https://brandonccccc.github.io/</link>
     <description>직접 써 본 육아템·살림 기록과 해외직구 가격·관부가세 비교를 짧고 쉽게 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 12:03:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 20:47:00 +0900</lastBuildDate>
     <atom:link href="https://brandonccccc.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>보조배터리·리튬이온 배터리·건전지 안전 사용·기내 반입·폐기 기준 총정리 — 2026년 바뀐 규정까지</title>
+      <link>https://brandonccccc.github.io/posts/battery-powerbank-safety-carryon-disposal-guide.html</link>
+      <guid isPermaLink="true">https://brandonccccc.github.io/posts/battery-powerbank-safety-carryon-disposal-guide.html</guid>
+      <description>국토교통부·대한민국 정책브리핑의 보조배터리 기내 반입 기준(2026년 4월 20일 시행), 한국여행업협회 안내(2026-04-17), 소방청 리튬이온 배터리 화재 통계(2024-07-22), 서울특별시 리튬이온 배터리 안전 사용 안내(2025-08-21)와 2차전지 수거 체계 보도자료(2025-09-12), 한국소비자원 건전지 비교공감(2024-06-25)을 바탕으로 보조배터리 기내 반입·충전 금지 기준, 리튬이온 배터리 충전·보관 수칙, 폐보조배터리·폐건전지 배출 방법, 건전지 가격 대비 성능 차이를 2026년 기준으로 정리했습니다.</description>
+      <pubDate>Fri, 01 Jan 2027 20:47:00 +0900</pubDate>
+    </item>
     <item>
       <title>세탁기 통세척·드럼 고무패킹 곰팡이 제거 기준 총정리 — 삼성·LG 권장 세정제가 다른 이유</title>
       <link>https://brandonccccc.github.io/posts/washing-machine-tub-cleaning-gasket-mold-guide.html</link>
