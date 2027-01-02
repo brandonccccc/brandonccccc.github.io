@@ -771,6 +771,33 @@ td strong {
   font-weight: 600;
 }
 
+/* 함께 보는 글 */
+.related {
+  margin: 28px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.wrap > .related {
+  margin: 0 0 40px;
+}
+
+.related-title {
+  margin: 0 0 6px;
+  color: var(--accent-ink);
+}
+
+.related ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.related li {
+  margin: 4px 0;
+}
+
 .back-link {
   display: inline-block;
   margin-top: 28px;
