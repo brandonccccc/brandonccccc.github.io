@@ -8,7 +8,7 @@
     python3 scripts/verify_blog.py /path/to/blog-root
 
 검사 항목:
-  1. 필수 파일 및 XML/JSON 유효성 (index.html, sitemap.xml, robots.txt, JSON-LD)
+  1. 필수 파일 및 XML/JSON 유효성 (index.html, sitemap.xml, rss.xml, robots.txt, 아이콘, JSON-LD)
   2. 홈 연동 & 로컬 링크/이미지·CSS 파일 존재
   3. HTML 구조·글 구성 원칙 (요약 정리 위치·세로 불렛 리스트, 목차 앵커, 표 data-label, 키워드/해시태그, 태그 균형)
   4. 문체·금지 표현 (한 줄 정리, 시간 의존 표현, 해요체)
@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -34,7 +35,7 @@ from urllib.parse import unquote, urlparse
 # 상수 설정
 # ---------------------------------------------------------------------------
 
-REQUIRED_FILES = ("index.html", "sitemap.xml", "robots.txt")
+REQUIRED_FILES = ("index.html", "sitemap.xml", "rss.xml", "robots.txt", "favicon.ico", "apple-touch-icon.png")
 SITE_ORIGIN = "https://brandonccccc.github.io"
 VALID_CATEGORIES = ("육아템", "해외직구", "생활상식")
 VOID_ELEMENTS = {
@@ -453,6 +454,8 @@ class BlogVerifier:
             if loc_urls and not any(url.rstrip("/") == SITE_ORIGIN for url in loc_urls):
                 r.error("sitemap.xml", None, f"홈 URL({SITE_ORIGIN}/)이 sitemap.xml에 없습니다")
 
+        rss_count = self.check_rss()
+
         # JSON-LD
         jsonld_re = re.compile(
             r'<script\b[^>]*type\s*=\s*["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -477,7 +480,49 @@ class BlogVerifier:
                     continue
                 if not isinstance(data, dict) or "@context" not in data or "@type" not in data:
                     r.error(self.rel(f), line, "JSON-LD에 @context 또는 @type이 없습니다")
-        r.note(f"필수 파일 {len(REQUIRED_FILES)}개, 글 {len(self.posts)}편, sitemap URL {len(loc_urls)}개 확인")
+        r.note(f"필수 파일 {len(REQUIRED_FILES)}개, 글 {len(self.posts)}편, sitemap URL {len(loc_urls)}개, rss 글 {rss_count}개 확인")
+
+    def check_rss(self) -> int:
+        """rss.xml: 한국어 글이 빠짐없이 한 번씩, 최신순으로 들어 있는지 확인하고 글 수를 반환한다."""
+        r = self.report
+        rss = self.root / "rss.xml"
+        if not rss.is_file():
+            return 0  # 필수 파일 검사에서 이미 보고
+        try:
+            items = ET.parse(rss).getroot().findall("./channel/item")
+        except ET.ParseError as exc:
+            r.error("rss.xml", exc.position[0], f"XML 파싱 오류: {exc}")
+            return 0
+
+        expected = {f"{SITE_ORIGIN}/posts/{p.name}" for p in self.posts}
+        seen: set[str] = set()
+        prev_date = None
+        for item in items:
+            link = (item.findtext("link") or "").strip()
+            label = link or "(link 없음)"
+            for tag in ("title", "description"):
+                if not (item.findtext(tag) or "").strip():
+                    r.error("rss.xml", None, f"{label} 항목의 <{tag}>이 비어 있습니다")
+            if link not in expected:
+                r.error("rss.xml", None, f"한국어 글 주소가 아니거나 파일이 없는 링크입니다: {label}")
+            if link in seen:
+                r.error("rss.xml", None, f"같은 글이 중복되었습니다: {label}")
+            seen.add(link)
+            if (item.findtext("guid") or "").strip() != link:
+                r.error("rss.xml", None, f"<guid>가 <link>와 다릅니다: {label}")
+            try:
+                date = parsedate_to_datetime((item.findtext("pubDate") or "").strip())
+                if date.tzinfo is None:
+                    raise ValueError("시간대 없음")
+            except (TypeError, ValueError, IndexError):
+                r.error("rss.xml", None, f"<pubDate>가 없거나 형식이 잘못되었습니다: {label}")
+                continue
+            if prev_date is not None and date > prev_date:
+                r.error("rss.xml", None, f"최신순이 아닙니다: {label}")
+            prev_date = date
+        for url in sorted(expected - seen):
+            r.error("rss.xml", None, f"{url}이 rss.xml에 없습니다")
+        return len(items)
 
     # ---------------- 2. 홈 연동 & 로컬 링크/이미지·CSS 존재 ----------------
     def check_home_and_local_links(self) -> None:
