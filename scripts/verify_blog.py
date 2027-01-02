@@ -37,7 +37,7 @@ from urllib.parse import unquote, urlparse
 
 REQUIRED_FILES = ("index.html", "sitemap.xml", "rss.xml", "robots.txt", "favicon.ico", "apple-touch-icon.png")
 SITE_ORIGIN = "https://brandonccccc.github.io"
-VALID_CATEGORIES = ("육아템", "해외직구", "생활상식")
+VALID_CATEGORIES = ("육아", "해외직구", "생활상식")
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
